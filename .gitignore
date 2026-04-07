@@ -1,0 +1,15 @@
+# Inkscape lock/swap files
+.~lock.*
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Temporary exports (use explicit filenames when committing exports)
+*.tmp.png
+*.tmp.svg
