@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATESTAIN — Brand Bible</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Barlow+Condensed:wght@700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark:   #2D4A1E;
+    --green-mid:    #3D6128;
+    --olive-gold:   #8B7D2A;
+    --olive-light:  #A89535;
+    --cream:        #F5F0E8;
+    --cream-dark:   #EDE6D6;
+    --white:        #FFFFFF;
+    --black:        #0D0D0D;
+    --gray:         #6B6B6B;
+    --gray-light:   #C8C8C8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--cream);
+    color: var(--black);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* COVER */
+  .cover {
+    background: var(--green-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 500px; height: 400px;
+    background: var(--olive-gold);
+    opacity: 0.12;
+    border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+    transform: rotate(-15deg);
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 200px;
+    width: 350px; height: 280px;
+    background: var(--olive-gold);
+    opacity: 0.07;
+    border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%;
+    transform: rotate(25deg);
+  }
+
+  .cover-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--olive-gold);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .cover-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 0.9;
+    letter-spacing: -2px;
+    margin-bottom: 32px;
+  }
+
+  .cover-tagline {
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--olive-light);
+    letter-spacing: 0.05em;
+    max-width: 500px;
+    line-height: 1.8;
+    font-style: italic;
+    margin-bottom: 60px;
+  }
+
+  .cover-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--olive-gold);
+    margin-bottom: 24px;
+  }
+
+  .cover-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 80px 100px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+
+  .section:nth-child(even) {
+    background: var(--white);
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--olive-gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--green-dark);
+    letter-spacing: -1px;
+    margin-bottom: 40px;
+    line-height: 1;
+  }
+
+  .section-intro {
+    font-size: 17px;
+    color: var(--gray);
+    max-width: 600px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+  }
+
+  /* IDENTITY */
+  .identity-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+
+  .identity-card {
+    background: var(--green-dark);
+    color: var(--cream);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .identity-card::before {
+    content: '';
+    position: absolute;
+    bottom: -30px; right: -30px;
+    width: 120px; height: 100px;
+    background: var(--olive-gold);
+    opacity: 0.15;
+    border-radius: 50% 40% 60% 30%;
+  }
+
+  .identity-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--olive-gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .identity-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+
+  .identity-card-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--cream-dark);
+    opacity: 0.85;
+  }
+
+  .acronym-block {
+    background: var(--cream-dark);
+    padding: 48px;
+    margin-bottom: 32px;
+  }
+
+  .acronym-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gray);
+    letter-spacing: 0.05em;
+    margin-bottom: 24px;
+  }
+
+  .acronym-line {
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+    margin-bottom: 4px;
+  }
+
+  .acronym-letters {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--green-dark);
+    line-height: 1;
+    width: 80px;
+    flex-shrink: 0;
+  }
+
+  .acronym-word {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--green-dark);
+    line-height: 1;
+  }
+
+  .acronym-word span {
+    color: var(--olive-gold);
+  }
+
+  /* COLOR PALETTE */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-bottom: 48px;
+  }
+
+  .color-swatch {
+    aspect-ratio: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 16px;
+  }
+
+  .color-swatch-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .color-swatch-hex {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.7;
+  }
+
+  .color-swatch-role {
+    font-size: 10px;
+    margin-top: 4px;
+    opacity: 0.6;
+  }
+
+  .swatch-light .color-swatch-name,
+  .swatch-light .color-swatch-hex,
+  .swatch-light .color-swatch-role { color: var(--green-dark); }
+
+  .swatch-dark .color-swatch-name,
+  .swatch-dark .color-swatch-hex,
+  .swatch-dark .color-swatch-role { color: var(--cream); }
+
+  .palette-usage {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+
+  .usage-card {
+    padding: 24px;
+    border-left: 3px solid var(--olive-gold);
+    background: var(--cream-dark);
+  }
+
+  .usage-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--green-dark);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .usage-card-text {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* TYPOGRAPHY */
+  .type-showcase {
+    margin-bottom: 40px;
+  }
+
+  .type-row {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--cream-dark);
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .type-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .type-meta-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--olive-gold);
+    letter-spacing: 0.1em;
+  }
+
+  .type-meta-detail {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gray);
+    letter-spacing: 0.05em;
+  }
+
+  .type-sample-h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--green-dark);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .type-sample-h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--green-dark);
+    line-height: 1.1;
+  }
+
+  .type-sample-body {
+    font-family: 'Barlow', sans-serif;
+    font-size: 17px;
+    color: var(--black);
+    line-height: 1.7;
+    max-width: 500px;
+  }
+
+  .type-sample-caption {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* LOGO SYSTEM */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 40px;
+  }
+
+  .logo-cell {
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .logo-cell-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gray);
+    text-transform: uppercase;
+    align-self: flex-end;
+  }
+
+  .logo-demo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-stain {
+    width: 48px;
+    height: 42px;
+    background: currentColor;
+    border-radius: 58% 42% 65% 35% / 52% 48% 52% 48%;
+    transform: rotate(-8deg);
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .logo-stain::before {
+    content: '';
+    position: absolute;
+    top: -8px; left: -6px;
+    width: 14px; height: 10px;
+    background: currentColor;
+    border-radius: 50% 30% 60% 40%;
+    transform: rotate(20deg);
+  }
+
+  .logo-stain::after {
+    content: '';
+    position: absolute;
+    bottom: -6px; right: -4px;
+    width: 10px; height: 8px;
+    background: currentColor;
+    border-radius: 40% 60% 30% 70%;
+  }
+
+  .logo-wordmark {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  .logo-cell-light {
+    background: var(--cream);
+    color: var(--green-dark);
+  }
+
+  .logo-cell-dark {
+    background: var(--green-dark);
+    color: var(--cream);
+  }
+
+  .logo-cell-olive {
+    background: var(--olive-gold);
+    color: var(--green-dark);
+  }
+
+  .logo-cell-black {
+    background: var(--black);
+    color: var(--cream);
+  }
+
+  /* VOICE */
+  .voice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 40px;
+  }
+
+  .voice-card {
+    padding: 40px;
+    background: var(--cream-dark);
+  }
+
+  .voice-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .voice-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .voice-dot-yes { background: var(--green-dark); }
+  .voice-dot-no  { background: #C0392B; }
+
+  .voice-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .voice-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .voice-list li {
+    font-size: 14px;
+    color: var(--black);
+    line-height: 1.5;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .voice-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--olive-gold);
+    font-weight: 600;
+  }
+
+  /* BRIEF */
+  .brief-block {
+    background: var(--green-dark);
+    color: var(--cream);
+    padding: 48px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .brief-block::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -60px;
+    width: 200px; height: 180px;
+    background: var(--olive-gold);
+    opacity: 0.1;
+    border-radius: 58% 42% 65% 35%;
+    transform: rotate(-12deg);
+  }
+
+  .brief-block-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--olive-gold);
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+  }
+
+  .brief-block-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--cream-dark);
+    opacity: 0.9;
+    max-width: 700px;
+  }
+
+  .brief-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  .spec-item {
+    border-top: 2px solid var(--olive-gold);
+    padding-top: 16px;
+  }
+
+  .spec-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--olive-gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .spec-value {
+    font-size: 13px;
+    color: var(--cream);
+    line-height: 1.6;
+    opacity: 0.85;
+  }
+
+  /* MOCKUP GUIDE */
+  .mockup-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .mockup-card {
+    padding: 32px;
+    background: var(--cream-dark);
+    border-top: 3px solid var(--green-dark);
+  }
+
+  .mockup-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .mockup-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 12px;
+  }
+
+  .mockup-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mockup-spec {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--cream);
+  }
+
+  .mockup-spec-label {
+    color: var(--gray);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .mockup-spec-value {
+    color: var(--green-dark);
+    font-weight: 600;
+    font-size: 12px;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--black);
+    color: var(--gray);
+    padding: 40px 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--cream);
+    letter-spacing: 1px;
+  }
+
+  .footer-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  /* UTILITY */
+  .tag {
+    display: inline-block;
+    background: var(--olive-gold);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+
+  .rule {
+    width: 48px;
+    height: 3px;
+    background: var(--olive-gold);
+    margin-bottom: 32px;
+  }
+
+  hr.section-hr {
+    border: none;
+    border-top: 1px solid var(--cream-dark);
+    margin: 40px 0;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .highlight {
+    color: var(--olive-gold);
+    font-weight: 700;
+  }
+
+  .mono {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    background: var(--cream-dark);
+    padding: 2px 6px;
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-label">Brand Identity System — v1.0 — April 2026</div>
+  <div class="cover-title">MATE<br>STAIN</div>
+  <div class="cover-divider"></div>
+  <div class="cover-tagline">
+    Modernizing Automation Through Engineering —<br>
+    Software Trusted Across Industries &amp; Nations
+  </div>
+  <div class="cover-meta">matestain.com &nbsp;·&nbsp; Field Engineering &amp; Industrial Software</div>
+</div>
+
+<!-- 01 IDENTITY -->
+<div class="section">
+  <div class="section-label">01 — Identity</div>
+  <div class="section-title">Who We Are</div>
+  <div class="section-intro">
+    MATESTAIN is a field engineering and industrial software company. We modernize automation through engineering — building software trusted across industries and nations.
+  </div>
+
+  <div class="identity-grid">
+    <div class="identity-card">
+      <div class="identity-card-label">The Name</div>
+      <div class="identity-card-title">A Mate Stain.<br>A Mark Left Behind.</div>
+      <div class="identity-card-text">
+        Every mate leaves a stain — organic, imperfect, unmistakable. MATESTAIN is the mark left on every system we touch. An Argentine identity worn without apology in a global industrial world.
+      </div>
+    </div>
+    <div class="identity-card">
+      <div class="identity-card-label">The Acronym</div>
+      <div class="identity-card-title">Hidden Inside<br>the Name.</div>
+      <div class="identity-card-text">
+        MATESTAIN expands into the company's complete vision and scope. The full name is a manifesto — the short name is the mark. Those who know, know.
+      </div>
+    </div>
+  </div>
+
+  <div class="acronym-block">
+    <div class="acronym-title">M·A·T·E·S·T·A·I·N — Expanded</div>
+    <div class="acronym-line">
+      <div class="acronym-word"><span>M</span>odernizing</div>
+    </div>
+    <div class="acronym-line">
+      <div class="acronym-word"><span>A</span>utomation</div>
+    </div>
+    <div class="acronym-line">
+      <div class="acronym-word"><span>T</span>hrough</div>
+    </div>
+    <div class="acronym-line">
+      <div class="acronym-word"><span>E</span>ngineering —</div>
+    </div>
+    <div class="acronym-line">
+      <div class="acronym-word"><span>S</span>oftware</div>
+    </div>
+    <div class="acronym-line">
+      <div class="acronym-word"><span>T</span>rusted</div>
+    </div>
+    <div class="acronym-line">
+      <div class="acronym-word"><span>A</span>cross</div>
+    </div>
+    <div class="acronym-line">
+      <div class="acronym-word"><span>I</span>ndustries &amp;</div>
+    </div>
+    <div class="acronym-line">
+      <div class="acronym-word"><span>N</span>ations</div>
+    </div>
+  </div>
+</div>
+
+<!-- 02 COLOR -->
+<div class="section">
+  <div class="section-label">02 — Color</div>
+  <div class="section-title">Palette</div>
+  <div class="section-intro">
+    Derived from yerba mate — the plant, the liquid, the stain. Earthy, precise, and unmistakably alive.
+  </div>
+
+  <div class="palette-grid">
+    <div class="color-swatch swatch-dark" style="background:#2D4A1E;">
+      <div class="color-swatch-name">Forest</div>
+      <div class="color-swatch-hex">#2D4A1E</div>
+      <div class="color-swatch-role">Primary</div>
+    </div>
+    <div class="color-swatch swatch-dark" style="background:#3D6128;">
+      <div class="color-swatch-name">Canopy</div>
+      <div class="color-swatch-hex">#3D6128</div>
+      <div class="color-swatch-role">Secondary</div>
+    </div>
+    <div class="color-swatch swatch-dark" style="background:#8B7D2A;">
+      <div class="color-swatch-name">Oliva</div>
+      <div class="color-swatch-hex">#8B7D2A</div>
+      <div class="color-swatch-role">Accent</div>
+    </div>
+    <div class="color-swatch swatch-light" style="background:#F5F0E8;">
+      <div class="color-swatch-name">Crema</div>
+      <div class="color-swatch-hex">#F5F0E8</div>
+      <div class="color-swatch-role">Background</div>
+    </div>
+    <div class="color-swatch swatch-light" style="background:#0D0D0D;">
+      <div class="color-swatch-name" style="color:#F5F0E8;">Carbon</div>
+      <div class="color-swatch-hex" style="color:#F5F0E8;">#0D0D0D</div>
+      <div class="color-swatch-role" style="color:#F5F0E8;">Text</div>
+    </div>
+  </div>
+
+  <div class="palette-usage">
+    <div class="usage-card">
+      <div class="usage-card-title">Primary Combo</div>
+      <div class="usage-card-text">Forest on Crema. The default. High contrast, warm, never harsh. Use for all primary UI and print materials.</div>
+    </div>
+    <div class="usage-card">
+      <div class="usage-card-title">Accent Use</div>
+      <div class="usage-card-text">Oliva for highlights, CTAs, and the stain mark. Never use as a background for large areas — it loses impact.</div>
+    </div>
+    <div class="usage-card">
+      <div class="usage-card-title">Dark Mode</div>
+      <div class="usage-card-text">Forest background with Crema text. Oliva accent. Used for covers, hero sections, and high-impact moments.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 03 TYPOGRAPHY -->
+<div class="section">
+  <div class="section-label">03 — Typography</div>
+  <div class="section-title">Type System</div>
+  <div class="section-intro">
+    Two families. One for display and structure, one for data and detail. Both free on Google Fonts.
+  </div>
+
+  <div class="type-showcase">
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">DISPLAY</div>
+        <div class="type-meta-detail">Barlow Condensed</div>
+        <div class="type-meta-detail">Weight 700–900</div>
+        <div class="type-meta-detail">Headlines, logo</div>
+      </div>
+      <div class="type-sample-h1">MATESTAIN</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">SUBHEADING</div>
+        <div class="type-meta-detail">Barlow Condensed</div>
+        <div class="type-meta-detail">Weight 700</div>
+        <div class="type-meta-detail">Section titles</div>
+      </div>
+      <div class="type-sample-h2">Modernizing Automation Through Engineering</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">BODY</div>
+        <div class="type-meta-detail">Barlow</div>
+        <div class="type-meta-detail">Weight 400–600</div>
+        <div class="type-meta-detail">Paragraphs, UI</div>
+      </div>
+      <div class="type-sample-body">We build industrial automation software for the field — where the work is real, the deadlines are fixed, and the margins for error are zero.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-meta-name">MONO / LABEL</div>
+        <div class="type-meta-detail">DM Mono</div>
+        <div class="type-meta-detail">Weight 400–500</div>
+        <div class="type-meta-detail">Tags, captions, code</div>
+      </div>
+      <div class="type-sample-caption">matestain.com · Field Engineering · Industrial Software · Est. 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- 04 LOGO SYSTEM -->
+<div class="section">
+  <div class="section-label">04 — Logo</div>
+  <div class="section-title">Logo System</div>
+  <div class="section-intro">
+    The mark is an organic stain shape — asymmetric, imperfect, deliberate. The wordmark is Barlow Condensed 900. Together they form the primary lockup.
+  </div>
+
+  <div class="logo-grid">
+    <div class="logo-cell logo-cell-light">
+      <div class="logo-demo">
+        <div class="logo-stain" style="color: var(--green-dark);"></div>
+        <div class="logo-wordmark" style="color: var(--green-dark);">MATESTAIN</div>
+      </div>
+      <div class="logo-cell-label">Primary — Light</div>
+    </div>
+    <div class="logo-cell logo-cell-dark">
+      <div class="logo-demo">
+        <div class="logo-stain" style="color: var(--cream);"></div>
+        <div class="logo-wordmark" style="color: var(--cream);">MATESTAIN</div>
+      </div>
+      <div class="logo-cell-label" style="color: var(--gray);">Primary — Dark</div>
+    </div>
+    <div class="logo-cell logo-cell-olive">
+      <div class="logo-demo">
+        <div class="logo-stain" style="color: var(--green-dark);"></div>
+        <div class="logo-wordmark" style="color: var(--green-dark);">MATESTAIN</div>
+      </div>
+      <div class="logo-cell-label">Accent Background</div>
+    </div>
+    <div class="logo-cell logo-cell-black">
+      <div class="logo-demo">
+        <div class="logo-stain" style="color: var(--olive-gold);"></div>
+        <div class="logo-wordmark" style="color: var(--cream);">MATESTAIN</div>
+      </div>
+      <div class="logo-cell-label" style="color: var(--gray);">Black — Accent Mark</div>
+    </div>
+  </div>
+
+  <hr class="section-hr">
+
+  <div class="two-col">
+    <div>
+      <div class="section-label" style="margin-bottom:16px;">Clear Space</div>
+      <p style="font-size:14px; color:var(--gray); line-height:1.7;">
+        Maintain a minimum clear space of <span class="highlight">1× the stain mark height</span> on all sides of the lockup. Never crowd the logo against edges or other elements.
+      </p>
+    </div>
+    <div>
+      <div class="section-label" style="margin-bottom:16px;">Minimum Size</div>
+      <p style="font-size:14px; color:var(--gray); line-height:1.7;">
+        Lockup horizontal: <span class="mono">120px / 32mm</span> minimum width.<br>
+        Icon standalone: <span class="mono">24px / 8mm</span> minimum.<br>
+        Below these sizes, use wordmark only.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- 05 VOICE -->
+<div class="section">
+  <div class="section-label">05 — Voice &amp; Tone</div>
+  <div class="section-title">How We Speak</div>
+  <div class="section-intro">
+    Direct, technical, confident. We speak the language of engineers — not marketers.
+  </div>
+
+  <div class="voice-grid">
+    <div class="voice-card">
+      <div class="voice-card-header">
+        <div class="voice-dot voice-dot-yes"></div>
+        <div class="voice-card-title" style="color:var(--green-dark);">We Are</div>
+      </div>
+      <ul class="voice-list">
+        <li>Direct and precise — say what the system does, not what it "empowers"</li>
+        <li>Technically credible — we write for engineers, not investors</li>
+        <li>Quietly confident — no exclamation marks, no hype</li>
+        <li>Grounded in field reality — we've been on the plant floor</li>
+        <li>Internationally minded — English first, no Argentine slang in formal copy</li>
+      </ul>
+    </div>
+    <div class="voice-card">
+      <div class="voice-card-header">
+        <div class="voice-dot voice-dot-no"></div>
+        <div class="voice-card-title" style="color:#C0392B;">We Are Not</div>
+      </div>
+      <ul class="voice-list">
+        <li>Buzzword-heavy — no "synergy", "leverage", "game-changing"</li>
+        <li>Overly corporate — no passive voice, no bloated sentences</li>
+        <li>Startup-cute — no emojis in formal communications</li>
+        <li>Vague about scope — we say exactly what we build and for whom</li>
+        <li>Apologetic — we don't hedge our expertise</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="section-hr">
+
+  <div class="two-col">
+    <div style="background:var(--cream-dark); padding:32px;">
+      <div class="section-label" style="margin-bottom:12px;">Example — ✗ Wrong</div>
+      <p style="font-size:14px; color:var(--gray); font-style:italic; line-height:1.7;">
+        "We leverage cutting-edge automation solutions to empower your industrial ecosystem and drive synergistic outcomes across your value chain."
+      </p>
+    </div>
+    <div style="background:var(--green-dark); padding:32px;">
+      <div class="section-label" style="margin-bottom:12px;">Example — ✓ Right</div>
+      <p style="font-size:14px; color:var(--cream-dark); font-style:italic; line-height:1.7;">
+        "We commission PLC systems, build SCADA interfaces, and write the software that keeps your plant running. We've done it across five countries. We'll do it in yours."
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- 06 DESIGNER BRIEF -->
+<div class="section">
+  <div class="section-label">06 — Designer Brief</div>
+  <div class="section-title">Illustrator Brief</div>
+  <div class="section-intro">
+    Reference document for finalizing the vector logo system in Adobe Illustrator.
+  </div>
+
+  <div class="brief-block">
+    <div class="brief-block-title">Logo Deliverables Required</div>
+    <div class="brief-block-text">
+      Recreate the MATESTAIN lockup in clean vector format. Typography: Barlow Condensed 900, tracking +20. Icon: organic asymmetric stain mark with subtle botanical element (yerba mate leaf suggestion, not literal). Deliver all variants on transparent background.
+    </div>
+    <div class="brief-specs">
+      <div class="spec-item">
+        <div class="spec-label">Primary Font</div>
+        <div class="spec-value">Barlow Condensed<br>Weight 900<br>Tracking +20</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Icon Style</div>
+        <div class="spec-value">Organic stain shape<br>Asymmetric diagonal<br>Botanical detail subtle</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">File Formats</div>
+        <div class="spec-value">.AI (master)<br>.SVG (web)<br>.PNG @2x (all variants)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mockup-grid">
+    <div class="mockup-card">
+      <div class="mockup-icon">🪪</div>
+      <div class="mockup-title">Business Card</div>
+      <div class="mockup-specs">
+        <div class="mockup-spec">
+          <span class="mockup-spec-label">Size</span>
+          <span class="mockup-spec-value">90 × 50 mm</span>
+        </div>
+        <div class="mockup-spec">
+          <span class="mockup-spec-label">Front</span>
+          <span class="mockup-spec-value">Logo + stain background</span>
+        </div>
+        <div class="mockup-spec">
+          <span class="mockup-spec-label">Back</span>
+          <span class="mockup-spec-value">Name, role, contact, QR</span>
+        </div>
+        <div class="mockup-spec">
+          <span class="mockup-spec-label">Paper</span>
+          <span class="mockup-spec-value">Matte, 350gsm+</span>
+        </div>
+        <div class="mockup-spec">
+          <span class="mockup-spec-label">Finish</span>
+          <span class="mockup-spec-value">Spot UV on stain mark</span>
+        </div>
+      </div>
+    </div>
+    <div class="mockup-card">
+      <div class="mockup-icon">🖥️</div>
+      <div class="mockup-title">Web / LinkedIn</div>
+      <div class="mockup-specs">
+        <div class="mockup-spec">
+          <span class="mockup-spec-label">Banner</span>
+          <span class="mockup-spec-value">1584 × 396 px</span>
+        </div>
+        <div class="mockup-spec">
+          <span class="mockup-spec-label">Avatar</span>
+          <span class="mockup-spec-value">400 × 400 px (icon only)</span>
+        </div>
+        <div class="mockup-spec">
+          <span class="mockup-spec-label">OG Image</span>
+          <span class="mockup-spec-value">1200 × 630 px</span>
+        </div>
+        <div class="mockup-spec">
+          <span class="mockup-spec-label">Favicon</span>
+          <span class="mockup-spec-value">32 × 32 px (stain only)</span>
+        </div>
+        <div class="mockup-spec">
+          <span class="mockup-spec-label">Background</span>
+          <span class="mockup-spec-value">Forest on Crema</span>
+        </div>
+      </div>
+    </div>
+    <div class="mockup-card">
+      <div class="mockup-icon">👕</div>
+      <div class="mockup-title">Apparel</div>
+      <div class="mockup-specs">
+        <div class="mockup-spec">
+          <span class="mockup-spec-label">Chest logo</span>
+          <span class="mockup-spec-value">8 cm wide max</span>
+        </div>
+        <div class="mockup-spec">
+          <span class="mockup-spec-label">Back print</span>
+          <span class="mockup-spec-value">Large stain mark only</span>
+        </div>
+        <div class="mockup-spec">
+          <span class="mockup-spec-label">Colors</span>
+          <span class="mockup-spec-value">Dark olive or black garment</span>
+        </div>
+        <div class="mockup-spec">
+          <span class="mockup-spec-label">Method</span>
+          <span class="mockup-spec-value">Screen print or embroidery</span>
+        </div>
+        <div class="mockup-spec">
+          <span class="mockup-spec-label">Logo version</span>
+          <span class="mockup-spec-value">Crema on dark</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 07 MIDJOURNEY REFERENCE -->
+<div class="section">
+  <div class="section-label">07 — AI Generation</div>
+  <div class="section-title">Midjourney Style Guide</div>
+  <div class="section-intro">
+    Master prompt block to prepend to any content generation. Ensures visual consistency across all AI-generated assets.
+  </div>
+
+  <div style="background:var(--black); padding:40px; margin-bottom:32px; font-family:'DM Mono',monospace; font-size:13px; color:#8B7D2A; line-height:2;">
+    <div style="color:var(--gray); font-size:10px; letter-spacing:0.2em; margin-bottom:20px;">// MATESTAIN MASTER PROMPT BLOCK — prepend to all generations</div>
+    <div style="color:var(--cream);">
+      MATESTAIN brand style: organic olive-green stain mark icon,<br>
+      bold Barlow Condensed wordmark, cream and forest green palette,<br>
+      subtle yerba mate botanical element, clean minimal layout,<br>
+      industrial precision meets Argentine heritage, tech startup aesthetic,<br>
+      no gradients, high contrast, matte surfaces
+    </div>
+    <div style="color:var(--gray); margin-top:20px; font-size:10px; letter-spacing:0.2em;">// APPEND TO SPECIFIC PROMPTS:</div>
+    <div style="color:#3D6128; margin-top:8px;">
+      --sref [URL of approved stain mark]<br>
+      --v 6.1 --style raw --ar [context-specific]
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="section-label" style="margin-bottom:16px;">Aspect Ratios</div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--cream-dark); font-size:13px;">
+          <span style="color:var(--gray);">Instagram Post</span>
+          <span class="mono">1:1</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--cream-dark); font-size:13px;">
+          <span style="color:var(--gray);">Instagram Story</span>
+          <span class="mono">9:16</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--cream-dark); font-size:13px;">
+          <span style="color:var(--gray);">LinkedIn Banner</span>
+          <span class="mono">4:1</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--cream-dark); font-size:13px;">
+          <span style="color:var(--gray);">Website Hero</span>
+          <span class="mono">16:9</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:10px 0; font-size:13px;">
+          <span style="color:var(--gray);">Logo / Icon</span>
+          <span class="mono">1:1</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label" style="margin-bottom:16px;">Keywords to Always Include</div>
+      <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:16px;">
+        <span class="tag">olive green</span>
+        <span class="tag">cream background</span>
+        <span class="tag">organic stain</span>
+        <span class="tag">minimal</span>
+        <span class="tag">industrial</span>
+        <span class="tag">tech startup</span>
+        <span class="tag">Argentine</span>
+        <span class="tag">bold sans-serif</span>
+        <span class="tag">no gradients</span>
+        <span class="tag">matte</span>
+        <span class="tag">high contrast</span>
+        <span class="tag">professional</span>
+      </div>
+      <div class="section-label" style="margin-bottom:16px;">Keywords to Always Avoid</div>
+      <div style="display:flex; flex-wrap:wrap; gap:4px;">
+        <span class="tag" style="background:var(--gray);">purple</span>
+        <span class="tag" style="background:var(--gray);">neon</span>
+        <span class="tag" style="background:var(--gray);">gradient</span>
+        <span class="tag" style="background:var(--gray);">glossy</span>
+        <span class="tag" style="background:var(--gray);">circular logo</span>
+        <span class="tag" style="background:var(--gray);">symmetric</span>
+        <span class="tag" style="background:var(--gray);">tech bro aesthetic</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-brand">MATESTAIN</div>
+  <div class="footer-meta">
+    Brand Bible v1.0 · April 2026<br>
+    matestain.com · Lucas Viera<br>
+    Modernizing Automation Through Engineering
+  </div>
+</div>
+
+</body>
+</html>
