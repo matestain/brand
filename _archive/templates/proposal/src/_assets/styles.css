@@ -1,0 +1,343 @@
+/* ============================================================
+   MATESTAIN Document Export Stylesheet
+   Used by export.py via weasyprint for PDF generation.
+   Brand colors: #2f4a21 (green), #8b7d30 (gold)
+   ============================================================ */
+
+/* ---- Page setup ---- */
+@page {
+  size: A4;
+  margin: 20mm 20mm 25mm 20mm;
+
+  @bottom-center {
+    content: element(footer);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 8pt;
+    color: #888;
+  }
+
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 8pt;
+    color: #888;
+  }
+}
+
+@page :first {
+  margin: 0;
+}
+
+/* ---- Running footer ---- */
+#running-footer {
+  position: running(footer);
+}
+
+/* ---- Page break ---- */
+.page-break {
+  page-break-after: always;
+  break-after: page;
+}
+
+/* ---- Cover page ---- */
+.cover-page {
+  width: 210mm;
+  height: 297mm;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.cover-top-bar {
+  height: 14px;
+  background: #8b7d30;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.cover-logo {
+  padding: 28px 40px 20px 40px;
+  flex-shrink: 0;
+}
+
+.cover-logo svg {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.cover-separator {
+  height: 2px;
+  background: #2f4a21;
+  margin: 0 40px;
+  flex-shrink: 0;
+}
+
+.cover-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.cover-doc-type {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 32pt;
+  font-weight: 700;
+  color: #2f4a21;
+  letter-spacing: -0.5px;
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+.cover-project {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 14pt;
+  color: #555;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.cover-client {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 12pt;
+  color: #777;
+  margin-bottom: 0;
+}
+
+.cover-footer {
+  padding: 20px 40px 14px 40px;
+  flex-shrink: 0;
+}
+
+.cover-meta {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid #ddd;
+  padding-top: 12px;
+  margin-bottom: 10px;
+}
+
+.cover-meta td {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 8.5pt;
+  padding: 4px 8px;
+}
+
+.meta-label {
+  color: #999;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  width: 80px;
+}
+
+.meta-value {
+  color: #333;
+  font-family: 'Consolas', 'Courier New', monospace;
+  width: 150px;
+}
+
+.cover-confidentiality {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 8pt;
+  color: #999;
+  text-align: center;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.cover-bottom-bar {
+  height: 14px;
+  background: #8b7d30;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* ---- Document body ---- */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.55;
+  color: #1a1a1a;
+}
+
+/* ---- Headings ---- */
+h1 {
+  font-size: 18pt;
+  color: #2f4a21;
+  font-weight: 700;
+  border-bottom: 2px solid #8b7d30;
+  padding-bottom: 6px;
+  margin-top: 24pt;
+  margin-bottom: 12pt;
+}
+
+h2 {
+  font-size: 13pt;
+  color: #2f4a21;
+  font-weight: 700;
+  margin-top: 18pt;
+  margin-bottom: 8pt;
+}
+
+h3 {
+  font-size: 11pt;
+  color: #444;
+  font-weight: 600;
+  margin-top: 12pt;
+  margin-bottom: 6pt;
+}
+
+/* ---- Tables ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+  margin: 12pt 0;
+}
+
+th {
+  background: #2f4a21;
+  color: #ffffff;
+  padding: 7px 10px;
+  text-align: left;
+  font-weight: 600;
+}
+
+td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #e0e0e0;
+  vertical-align: top;
+}
+
+tr:nth-child(even) td {
+  background: #f7f5f0;
+}
+
+/* ---- Info box (document metadata header) ---- */
+.doc-info-box {
+  border: 1px solid #ddd;
+  border-left: 4px solid #8b7d30;
+  padding: 10px 14px;
+  margin-bottom: 20pt;
+  font-size: 9pt;
+  color: #444;
+  background: #fafaf8;
+}
+
+.doc-info-box table {
+  margin: 0;
+  font-size: 9pt;
+}
+
+.doc-info-box th {
+  background: none;
+  color: #888;
+  font-size: 8pt;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 3px 8px;
+}
+
+.doc-info-box td {
+  padding: 3px 8px;
+  border-bottom: none;
+  background: none;
+}
+
+/* ---- Signature block ---- */
+.signature-block {
+  margin-top: 30pt;
+  display: flex;
+  gap: 40px;
+}
+
+.signature-party {
+  flex: 1;
+  border-top: 1px solid #aaa;
+  padding-top: 8px;
+}
+
+.signature-party-name {
+  font-weight: 700;
+  color: #2f4a21;
+  margin-bottom: 4px;
+}
+
+.signature-line {
+  margin-top: 30px;
+  border-bottom: 1px solid #aaa;
+  height: 1px;
+}
+
+.signature-label {
+  font-size: 8pt;
+  color: #888;
+  margin-top: 4px;
+}
+
+/* ---- Callout / note box ---- */
+blockquote {
+  margin: 10pt 0;
+  padding: 8px 14px;
+  border-left: 4px solid #8b7d30;
+  background: #fdf9ee;
+  color: #555;
+  font-size: 9.5pt;
+}
+
+/* ---- Code (inline monospace for identifiers) ---- */
+code {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 9pt;
+  background: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+/* ---- Section numbering ---- */
+ol {
+  counter-reset: item;
+  padding-left: 0;
+}
+
+ol li {
+  display: block;
+  margin-bottom: 4pt;
+}
+
+ol li:before {
+  content: counters(item, ".") ". ";
+  counter-increment: item;
+  font-weight: 600;
+  color: #2f4a21;
+}
+
+ul li {
+  margin-bottom: 3pt;
+}
+
+/* ---- Page break control ---- */
+h1, h2 {
+  page-break-after: avoid;
+}
+
+.signature-block {
+  page-break-inside: avoid;
+}
+
+table {
+  page-break-inside: auto;
+}
+
+tr {
+  page-break-inside: avoid;
+}

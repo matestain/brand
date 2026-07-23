@@ -1,0 +1,357 @@
+# =============================================================================
+# MATESTAIN — project.yaml
+# Single source of truth for all commercial documents on this project.
+#
+# HOW TO USE:
+#   1. Copy this file to:  cc####-<client>/docs/commercial/project.yaml
+#   2. Fill every field (leave empty string "" for unknowns — fills later)
+#   3. Run export.py to generate any document:
+#
+#      python export.py \
+#             --template  brand/templates/proposal/src/02-technical-offer.md \
+#             --project   cc####-<client>/docs/commercial/project.yaml \
+#             --matestain company/config/matestain.yaml \
+#             --css       brand/templates/proposal/src/_assets/styles.css \
+#             --output    cc####-<client>/docs/commercial/output/
+#
+#   Override individual fields at runtime without editing this file:
+#      ... --var TOTAL_AMOUNT=15000 --var ADVANCE_AMOUNT=4500
+#
+#   Generate all documents in sequence:
+#      ... --all --update-refs
+#
+# MATESTAIN entity fields (MATESTAIN_*) come from company/config/matestain.yaml.
+# Only override them here if this project uses a different entity or billing.
+# =============================================================================
+
+
+# --- Project metadata --------------------------------------------------------
+# Used for auto-naming documents: [DOCTYPE]-[CLIENT_CODE]-[YEAR]-[NNN]-v[REVISION]
+
+CLIENT_CODE: ""             # 4 uppercase letters. Register in company/pricing/client-registry.md before use.
+                            # Examples: ARCR (Arcor), SAPT (Saputo), UNVR (Unilever)
+# CLIENT_CODE: "XX"         # Original placeholder — replaced with 4-letter standard
+
+AREA_CODE: ""               # 4 uppercase letters per naming-conventions.md area code table.
+                            # Examples: PAL, PACK, CONV, BOXF, VCST, PAST
+                            # Register new codes in naming-conventions.md before using them.
+
+PROJECT_NUMBER: "001"       # Zero-padded 3-digit sequential number per CLIENT_CODE+AREA_CODE+YEAR
+# PROJECT_NUMBER: "0001"    # Original 4-digit format — updated to 3-digit per naming conventions
+
+REPO: ""                    # Git repo slug: cc####-client-name (informational)
+# REPO: "cc####-client-name" # Original placeholder
+
+
+# --- Client ------------------------------------------------------------------
+
+CLIENT_NAME: ""             # Legal entity name exactly as it appears on contracts
+CLIENT_ADDRESS: ""          # Registered address (single line or multiline)
+CLIENT_CONTACT: ""          # Name of signing authority / primary technical contact
+CLIENT_TITLE: ""            # Title of the above (e.g. "Chief Operations Officer")
+CLIENT_EMAIL: ""            # Contact email
+CLIENT_TAX_ID: ""           # VAT / Tax ID / local equivalent
+CLIENT_AP_CONTACT: ""       # Accounts payable contact name
+CLIENT_AP_EMAIL: ""         # Accounts payable email
+CLIENT_PO_NUMBER: ""        # Client's PO number — fill when received
+
+
+# --- Project -----------------------------------------------------------------
+
+PROJECT_NAME: ""            # Short description (appears on all documents)
+PROJECT_CONTEXT: ""         # 1–3 sentence background for Technical Offer narrative
+PLATFORM: ""                # e.g. "Siemens S7-1515F (TIA Portal V20) + KUKA KRC5"
+ENGAGEMENT_OBJECTIVE: ""           # High-level objective for this engagement (for TO executive summary)
+OUT_OF_SCOPE_ITEMS:              # LIST: Key items out of scope to clarify in TO narrative
+  - ""
+  - ""
+CLIENT_PREREQUISITES:              # LIST: Client responsibilities or conditions precedent to project success
+  - ""
+  - ""
+
+OBJECTIVE_1: ""             # Key objectives for Technical Offer
+OBJECTIVE_2: ""
+OBJECTIVE_3: ""
+
+
+# --- Service configuration ---------------------------------------------------
+
+SERVICE_PACKAGE: ""
+# Options:
+#   "Full Control"       → SU-03 + SU-02 + SU-01
+#   "Software & Field"   → SU-02 + SU-01
+#   "Field Services"     → SU-01 only
+#   "Technical Services" → SU-04
+#   "Remote Support"     → SU-05
+#   "Field Support"      → SU-06
+
+COMMISSIONING_MODE: "Remote"
+# Options: "Remote" | "Onsite"
+# Remote = VPN delivery. Onsite = travel + day rate applies.
+
+ELECTRICAL_MODEL: "Parallel"
+# Options: "Parallel" | "Integrated"
+# Parallel = client contracts electrical firm directly. MATESTAIN zero liability.
+# Integrated = MATESTAIN invoices full scope, subcontracts electrical. 10–15% margin.
+
+LICENSE_TIER: "Maintain"
+# Options: "Operate" | "Maintain" | "Develop"
+# Operate  = compiled/protected program + HMI only. No source access.
+# Maintain = source code + documentation. Client may modify for operational maintenance.
+# Develop  = full source + template structure. Requires separate development license.
+# Default: Maintain. Develop requires explicit approval and separate fee.
+
+TECHNICIAN_TIER: "Senior"
+# Options: "Junior" | "Mid" | "Senior"
+# Drives labor cost in pricing tool. Informational in documents.
+
+RETAINER_HOURS_MONTHLY: ""
+# Options: "4" | "8" | custom
+# For SU-05 retainer mode only. Leave empty for T&M mode.
+
+HAS_ROBOT: false
+# true = robot programming sections render in TO and SA
+# false = robot sections omitted
+
+HAS_SAFETY: true
+# true = safety architecture and F-program sections render
+# false = standard PLC only
+
+HAS_BOM: false
+# true = BOM appendix renders in TO (Full Control + Integrated model only)
+# false = BOM appendix omitted
+
+# SU-04 Specifics
+SU04_ACEPTANCE_CRITERIA: ""   # Acceptance criteria for SU-04 deliverable (for TO narrative and SA scope)
+SU04_DELIVERABLES:      # DICT: of key deliverables to specify in SU-04 scope and acceptance criteria.
+  - description: ""     # Expand as needed for multiple deliverables.
+    format: ""
+    notes: ""
+  - description: ""
+    format: ""
+    notes: ""
+
+
+# --- Commercial --------------------------------------------------------------
+
+CURRENCY: "USD"             # Override matestain.yaml default if needed (e.g. "EUR" for EU clients)
+TC_LOCK_DATE: ""            # Exchange rate lock date — fill when PO is received
+
+# GOVERNING_LAW: ""         # Inherited from matestain.yaml. Override here only if different.
+#                           # matestain.yaml default: "Province of Santa Fe, Argentina"
+#                           # Post-LLC: "State of Wyoming, USA"
+
+DOC_VALIDITY: "30 days from issue date"
+PAYMENT_TERMS_DAYS: "15"    # Net N days for invoice payment
+
+PAYMENT_SCHEDULE: "Milestone"
+# Options: "Milestone" (30/40/30 for SU-02, 50/50 for SU-03) | "Simple" (50/50)
+# Simple: used for SU-04 and short SU-01 engagements.
+# Milestone: standard for SU-02, SU-03, combined packages.
+# SU-01 always uses mobilization advance + weekly actuals regardless of this setting.
+# SU-05 retainer always uses monthly in advance regardless of this setting.
+# SU-06 always uses mobilization advance + final settlement regardless of this setting.
+
+# Totals — fill when quote is ready
+TOTAL_AMOUNT: ""
+ADVANCE_AMOUNT: ""          # SU-01/06: 30% mobilization. SU-04: 50%. SU-05: monthly fee.
+FINAL_AMOUNT: ""            # SU-04: 50% on delivery. SU-06: reconciliation.
+
+LATE_PAYMENT_RATE: "2% monthly"  # Interest rate applied to overdue invoices
+OVERAGE_PCT: "50"               # Overage rate as % above contracted rate (SU-04 / SU-05 retainer)
+
+# MILESTONE_AMOUNT: ""      # Superseded by per-SU milestone amounts below.
+# MILESTONE_TRIGGER: ""     # Superseded by per-SU triggers below.
+# MILESTONE_LABEL: ""       # Superseded by per-SU triggers below.
+
+# Per-SU payment amounts — Full Control and SW+Field
+SU03_ADVANCE: ""            # 50% of SU-03 base fee
+SU03_FINAL: ""              # 50% of SU-03 base fee
+SU02_ADVANCE: ""            # 30% of SU-02 base price
+SU02_MID: ""                # 40% of SU-02 base price
+SU02_FINAL: ""              # 30% of SU-02 base price
+SU01_ADVANCE: ""            # 30% of estimated SU-01 total (mobilization advance)
+
+# Per-SU milestone triggers — override defaults if needed per project
+SU03_TRIGGER: "Control architecture document and BOM accepted in writing by client"
+SU02_TRIGGER: "FAT completed and signed by client"
+SU01_TRIGGER: "SAT completed and signed by client site representative"
+SU04_TRIGGER: "Deliverable accepted by client per acceptance criteria stated in proposal"
+SU06_TRIGGER: "Demobilization confirmed and fault report delivered"
+
+# Quote line items (for Commercial Quote)
+SERVICE_LINE_1: ""
+QTY_1: "1"
+UNIT_1: "project"
+UNIT_PRICE_1: ""
+LINE_TOTAL_1: ""
+
+SERVICE_LINE_2: ""
+QTY_2: "1"
+UNIT_2: "project"
+UNIT_PRICE_2: ""
+LINE_TOTAL_2: ""
+
+SERVICE_LINE_3: ""
+QTY_3: ""
+UNIT_3: ""
+UNIT_PRICE_3: ""
+LINE_TOTAL_3: ""
+
+SERVICE_LINE_4: ""
+QTY_4: ""
+UNIT_4: ""
+UNIT_PRICE_4: ""
+LINE_TOTAL_4: ""
+
+SUBTOTAL_SERVICES: ""
+
+# Pass-through costs — always separate line items at actual cost
+FLIGHT_COST: ""             # Round trip estimate. Fill when booked. Actual billed at cost.
+VISA_COST: "0"              # If applicable.
+CAR_RENTAL_COST: "0"        # If required. Shared between technicians when 2+ on same project.
+OTHER_PASSTHROUGH: "0"
+OTHER_PASSTHROUGH_DESC: ""  # Description for other pass-through line item
+
+# BOM totals (Full Control + Integrated model only — leave empty otherwise)
+BOM_TOTAL_COST: ""
+BOM_PLC_COST: ""
+BOM_SAFETY_COST: ""
+BOM_HMI_COST: ""
+BOM_NETWORK_COST: ""
+BOM_VPN_COST: ""
+BOM_LICENSE_COST: ""
+BOM_ACCESSORIES_COST: ""
+
+# Invoice fields
+INVOICE_DESCRIPTION: ""     # e.g. "Advance payment — 30% of total per CQ-ARCR-2026-001"
+INVOICE_AMOUNT: ""
+TAX_AMOUNT: "0"
+TOTAL_DUE: ""               # Usually same as INVOICE_AMOUNT if no tax. Auto-computed if empty.
+DUE_DATE: ""                # Auto-computed as DOC_DATE + PAYMENT_TERMS_DAYS. Override if needed.
+REMAINING_BALANCE: ""
+INVOICE_NOTES: ""
+
+INVOICE_TYPE: ""
+# Options: Advance | Milestone | Weekly | Final | Retainer | Overage
+
+INVOICE_MILESTONE: ""       # Description of the trigger event for this invoice
+                            # e.g. "FAT completed and signed — 2026-05-08"
+
+# PO outbound / BOM (supplier fields — fill per-PO, or override with --var)
+SUPPLIER_NAME: ""
+SUPPLIER_ADDRESS: ""
+SUPPLIER_EMAIL: ""
+SUPPLIER_CONTACT: ""
+SUPPLIER_TAX_ID: ""
+DELIVERY_ADDRESS: ""
+REQUIRED_DELIVERY_DATE: ""
+INCOTERMS: "EXW"
+SHIPPING_INSTRUCTIONS: ""
+PAYMENT_TERMS: "Net 30"
+SHIPPING_COST: "0"
+
+
+# --- Field commissioning -----------------------------------------------------
+# Relevant when SERVICE_PACKAGE includes SU-01 or SU-06.
+
+REGION: ""
+# Options (must match Day Rate Simulator column A exactly):
+#   "Argentina"
+#   "Eastern Europe (PL, CZ, RO)"
+#   "W. Europe (DE, FR, IT, ES)"
+#   "UK / Nordics"
+#   "North America (US, CA)"
+#   "Middle East / Asia (AE, JP, SG)"
+
+DAY_RATE: ""                # Filled from Pricing Tool for the applicable region and tier
+ONSITE_DAYS: ""             # Estimated working days on site
+TRAVEL_DAYS: "2"            # Default: 1 outbound + 1 return
+STANDBY_DAYS: "0"           # Expected standby days — document cause when they occur
+OVERTIME_HOURS: "0"         # Total estimated overtime hours across engagement (>10h/day)
+SU06_REACTIVE: false        # true = +25% reactive deployment premium applies to all days
+
+# Post-commissioning supervision
+SUPERVISION_WEEKS: "1"      # Standard: 1 week. Complex projects: 2 weeks. Beyond 2 weeks: new PO.
+SUPERVISION_INCLUDED: true  # true = included in base scope. false = separate line item.
+
+
+# --- Technical ---------------------------------------------------------------
+
+REQUIRED_PL: "PLc"
+# Minimum: PLc (all projects, no exceptions without written internal justification).
+# PLd for robots, high-energy machinery, safety-critical applications.
+# PLe: rarely required — confirm with client risk assessment.
+
+SAFETY_ARCHITECTURE: ""     # e.g. "Category 3 per ISO 13849-1"
+SAFETY_PLATFORM: ""         # e.g. "Pilz PNOZ X" | "Siemens ET 200SP F-CPU"
+
+PAPER_DESIGN_WEEKS: "2"
+DEV_WEEKS: "4"
+FAT_WEEKS: "1"
+TOTAL_WEEKS: "8"
+REVIEW_DAYS: "2"            # Pre-commissioning review days (Field Services)
+COMMISSIONING_DAYS: "5"     # Remote commissioning session days / SU-04 budgeted hours
+
+NNN: "001"                  # Sequential suffix — matches PROJECT_NUMBER
+YEAR: ""                    # Auto-set to current year by export.py — override only if needed
+
+DIGITAL_SIGNATURE: true     # true = documents digitally signed, signature section omitted. false = signature section rendered.
+
+
+# --- Addendum ----------------------------------------------------------------
+# Populated when issuing an addendum to an existing SA.
+# Leave all fields empty on new projects.
+
+ADDENDUM_TYPE: ""
+# Options:
+#   Scope Addition      — new work added to existing units
+#   Scope Reduction     — unit or work removed from existing scope
+#   Unit Removal        — full service unit descoped mid-project
+#   Unit Addition       — new service unit added to existing contract
+#   Commercial Change   — pricing, payment schedule, or currency change
+#   Timeline Extension  — agreed extension to project timeline
+#   Model Switch        — Parallel → Integrated electrical model change
+#   Other               — describe in ADDENDUM_REASON
+
+ADDENDUM_REASON: ""         # Why this addendum is being issued
+SA_DATE: ""                 # Date of the original SA being amended
+
+ADD_SCOPE_1: ""             # Description of scope change item 1
+ADD_SCOPE_2: ""             # Description of scope change item 2
+ADD_SU_1: ""                # Service unit affected by item 1 (e.g. SU-02)
+ADD_SU_2: ""                # Service unit affected by item 2
+ADD_IMPACT_1: ""            # Commercial impact of item 1
+ADD_IMPACT_2: ""            # Commercial impact of item 2
+ADD_UNIT_REMOVED: ""        # Name of unit removed (Unit Removal type only)
+ADD_COMPLETION_STATUS: ""   # Work completed at time of removal
+ADD_PARTIAL_INVOICE: ""     # Amount to invoice for partial completion
+ADD_CLIENT_NEW_OBLIGATIONS: ""  # Client responsibilities after unit removal
+ADD_TIMELINE_IMPACT: ""     # Timeline consequence of this addendum
+ADD_REVISED_END_DATE: ""    # New project end date after addendum
+ADD_ELECTRICAL_COST: ""     # Electrical subcontract cost (Model Switch type only)
+ADD_ELECTRICAL_MARGIN: ""   # MATESTAIN margin % on electrical scope (10–15)
+ADD_ELECTRICAL_MARGIN_AMT: ""   # Margin amount in currency
+ADD_ELECTRICAL_CQ_REF: ""   # CQ reference for electrical scope quotation
+ADD_TOTAL_ADDITION: ""      # Total value added by this addendum
+ADD_TOTAL_REDUCTION: ""     # Total value removed by this addendum
+ADD_REVISED_TOTAL: ""       # Revised contract total after addendum
+ADD_PREVIOUS_TERMS: ""      # Previous terms being changed (Commercial Change type)
+ADD_REVISED_TERMS: ""       # Revised terms replacing the above
+ADD_CHANGE_DESCRIPTION: ""  # Free-text description (Other type)
+
+
+# --- Document cross-references -----------------------------------------------
+# Populated automatically by export.py --update-refs after each document is generated.
+# Format: [DOCTYPE]-[CLIENT_CODE]-[YEAR]-[NNN]-v[REVISION]
+# Fill manually if not using --update-refs.
+
+NDA_REF: ""
+TO_REF: ""
+CQ_REF: ""
+SA_REF: ""
+POI_REF: ""
+POO_REF: ""
+INV_REF: ""
+BOM_REF: ""
+ADD_REF: ""                 # Addendum reference — fill when addendum is issued

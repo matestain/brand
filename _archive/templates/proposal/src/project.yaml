@@ -1,0 +1,156 @@
+# =============================================================================
+# MATESTAIN — project.yaml
+# Single source of truth for all commercial documents on this project.
+#
+# HOW TO USE:
+#   1. Copy this file to:  cc####-<client>/docs/commercial/project.yaml
+#   2. Fill every field (leave empty string "" for unknowns — fills later)
+#   3. Run export.py to generate any document:
+#
+#      python brand/templates/proposal/src/_assets/export.py \
+#             --template brand/templates/proposal/src/01-nda.md \
+#             --project  cc####-<client>/docs/commercial/project.yaml
+#
+#   Override individual fields at runtime without editing this file:
+#      ... --var TOTAL_AMOUNT=15000 --var ADVANCE_AMOUNT=7500
+#
+# MATESTAIN entity fields (MATESTAIN_*) come from company/config/matestain.yaml.
+# Only override them here if this project uses a different entity or billing.
+# =============================================================================
+
+
+# --- Project metadata --------------------------------------------------------
+# Used for auto-naming documents: [DOCTYPE]-[CLIENT_CODE]-[YEAR]-[NNN]-v[REVISION]
+
+CLIENT_CODE: "XX"           # Two-letter code. Register in company/pricing/client-registry.md
+PROJECT_NUMBER: "0001"      # Zero-padded 4-digit repo project number
+REPO: "cc####-client-name"  # Git repo slug (informational)
+
+
+# --- Client ------------------------------------------------------------------
+
+CLIENT_NAME: ""             # Legal entity name exactly as it appears on contracts
+CLIENT_ADDRESS: ""          # Registered address (single line or multiline)
+CLIENT_CONTACT: ""          # Name of signing authority / primary technical contact
+CLIENT_TITLE: ""            # Title of the above (e.g. "Chief Operations Officer")
+CLIENT_EMAIL: ""            # Contact email
+CLIENT_TAX_ID: ""           # VAT / Tax ID / local equivalent
+CLIENT_AP_CONTACT: ""       # Accounts payable contact name and email
+CLIENT_PO_NUMBER: ""        # Client's PO number (fill when they issue it)
+
+
+# --- Project -----------------------------------------------------------------
+
+PROJECT_NAME: ""            # Short description (appears on cover page and all docs)
+PROJECT_CONTEXT: ""         # 1-3 sentence background. Fills "Project background" in TOs.
+SERVICE_PACKAGE: ""         # "Full Control" | "Software & Field" | "Field Services"
+PLATFORM: ""                # e.g. "Siemens S7-1500F (TIA Portal V20)"
+
+OBJECTIVE_1: ""             # Key objective #1 (for Technical Offer)
+OBJECTIVE_2: ""
+OBJECTIVE_3: ""
+
+ELECTRICAL_MODEL: "Parallel"  # "Integrated" (MATESTAIN invoices full) | "Parallel" (client contracts directly)
+
+
+# --- Commercial --------------------------------------------------------------
+
+CURRENCY: "USD"
+GOVERNING_LAW: "Province of Buenos Aires, Argentina"  # Change to "State of Wyoming, USA" once LLC formed
+DOC_VALIDITY: "30 days from issue date"
+PAYMENT_TERMS_DAYS: "15"    # Net N days for invoice payment
+
+# Totals — fill when quote is ready
+TOTAL_AMOUNT: ""
+ADVANCE_AMOUNT: ""          # 50% for simple / 30% for milestone
+MILESTONE_AMOUNT: ""        # 40% for milestone schedule (leave empty for simple)
+FINAL_AMOUNT: ""            # 50% for simple / 30% for milestone
+MILESTONE_TRIGGER: "Remote FAT accepted in writing by client"
+MILESTONE_LABEL: "Milestone — Remote FAT"
+
+# Quote line items (for Commercial Quote)
+SERVICE_LINE_1: ""
+QTY_1: "1"
+UNIT_1: "project"
+UNIT_PRICE_1: ""
+LINE_TOTAL_1: ""
+
+SERVICE_LINE_2: ""
+QTY_2: "1"
+UNIT_2: "project"
+UNIT_PRICE_2: ""
+LINE_TOTAL_2: ""
+
+SERVICE_LINE_3: ""
+QTY_3: ""
+UNIT_3: ""
+UNIT_PRICE_3: ""
+LINE_TOTAL_3: ""
+
+SUBTOTAL_SERVICES: ""
+
+# BOM totals (for Full Control with hardware supply — leave empty otherwise)
+BOM_TOTAL_COST: ""
+BOM_PLC_COST: ""
+BOM_SAFETY_COST: ""
+BOM_HMI_COST: ""
+BOM_NETWORK_COST: ""
+BOM_VPN_COST: ""
+BOM_LICENSE_COST: ""
+BOM_ACCESSORIES_COST: ""
+
+# Invoice fields
+INVOICE_DESCRIPTION: ""     # e.g. "Advance payment — 50% of total per CQ-XX-2026-001"
+INVOICE_AMOUNT: ""
+TAX_AMOUNT: "0"
+TOTAL_DUE: ""               # Usually same as INVOICE_AMOUNT if no tax
+DUE_DATE: ""                # Computed as DOC_DATE + PAYMENT_TERMS_DAYS — fill manually or add to --var
+REMAINING_BALANCE: ""
+INVOICE_NOTES: ""
+
+# PO inbound (fill when client issues their PO)
+CLIENT_AP_EMAIL: ""
+
+# PO outbound / BOM (supplier fields — fill per-PO, or override with --var)
+SUPPLIER_NAME: ""
+SUPPLIER_ADDRESS: ""
+SUPPLIER_EMAIL: ""
+SUPPLIER_CONTACT: ""
+SUPPLIER_TAX_ID: ""
+DELIVERY_ADDRESS: ""
+REQUIRED_DELIVERY_DATE: ""
+INCOTERMS: "EXW"
+SHIPPING_INSTRUCTIONS: ""
+PAYMENT_TERMS: "Net 30"
+SHIPPING_COST: "0"
+
+
+# --- Technical ---------------------------------------------------------------
+
+REQUIRED_PL: "PLc"          # Minimum: PLc. PLd for robots/high-energy machinery.
+SAFETY_ARCHITECTURE: ""     # e.g. "Category 3 per ISO 13849-1"
+SAFETY_PLATFORM: ""         # e.g. "Pilz PNOZ X safety relay" or "Siemens ET 200SP F-CPU"
+
+PAPER_DESIGN_WEEKS: "2"
+DEV_WEEKS: "4"
+FAT_WEEKS: "1"
+TOTAL_WEEKS: "8"
+REVIEW_DAYS: "2"            # Pre-commissioning review (Field Services only)
+COMMISSIONING_DAYS: "5"     # Remote commissioning sessions
+
+NNN: "001"                  # BOM reference suffix
+YEAR: ""                    # Auto-set to current year by export.py — override only if needed
+
+
+# --- Document cross-references -----------------------------------------------
+# Filled automatically by export.py after each document is generated.
+# Format: [DOCTYPE]-[CODE]-[YEAR]-[NNN]-v[REVISION]
+
+NDA_REF: ""
+TO_REF: ""
+CQ_REF: ""
+SA_REF: ""
+POI_REF: ""
+POO_REF: ""
+INV_REF: ""
+BOM_REF: ""

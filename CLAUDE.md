@@ -40,12 +40,33 @@ brand/
 
 This structure already exists — do not restructure it.
 
+## Templates
+
+`brand/templates/` contains reusable client-facing document templates:
+
+```
+templates/
+├── proposal/   — NDA, Technical Offer, Commercial Quote, Service Agreement, POs
+└── invoice/    — Invoice template
+```
+
+- **Source format:** Markdown (`.md`) with YAML frontmatter. Versioned in Git, diffable.
+- **Export:** `brand/templates/proposal/src/_assets/export.py` — substitutes `{{PLACEHOLDER}}` variables and renders PDF via pandoc + weasyprint.
+- **Cover:** `brand/templates/proposal/src/_assets/cover.svg` — Inkscape source for the branded cover page. The export script embeds the logo inline.
+- **Filled documents live in client repos** under `docs/commercial/` — not in `brand/`.
+- **Naming convention for filled docs:** `[DOCTYPE]-[CLIENTCODE]-[YEAR]-[NNN]-v[x.y].md`
+
+See `brand/templates/proposal/README.md` for the full workflow and placeholder reference.
+
+---
+
 ## What Not to Do
 
 - Do not edit exported PNGs directly — edit the SVG and re-export
 - Do not commit Inkscape's `.~lock.*` backup files or swap files
 - Do not introduce raster-only assets without a corresponding SVG source
 - Do not use Figma or Illustrator — Inkscape only
+- Do not store filled client documents in `brand/` — they go in private client repos
 
 ## Commit Conventions
 
